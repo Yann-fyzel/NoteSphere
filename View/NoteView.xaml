@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModel="clr-namespace:NoteSphere.ViewModel"
+             x:Class="NoteSphere.View.NoteView"
+             Title="NoteView"
+             x:DataType="viewModel:NotesViewModel">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Partager" IconImageSource="share.png" Command="{Binding ShareCommand}"></ToolbarItem>
+        <ToolbarItem Text="Sauvergarder" IconImageSource="save.png" Command="{Binding SaveCommand}"/>
+        <ToolbarItem Text="Verrouiller"  IconImageSource="lock.png" Command="{Binding  EncryptCommand}"/>
+        <ToolbarItem Text="Supprimer"  IconImageSource="delete.png" Command="{Binding DeleteCommand}"/>
+        <ToolbarItem Text="Supprimer"  IconImageSource="dotnet_bot.png" Order="Secondary"/>
+    </ContentPage.ToolbarItems>
+    
+    <Grid RowDefinitions="2*,*,18*,2*">
+        <Label 
+            Text="{Binding Titre}"
+            FontAttributes="Bold"
+            FontSize="Large"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Border Grid.Row="2" Stroke="DarkBlue " Margin="10" Padding="5" BackgroundColor="CadetBlue" StrokeShape="RoundRectangle 25" >
+            <Editor x:Name="textEditor" Text="{Binding Contenu}"/>
+        </Border>
+    </Grid>
+</ContentPage>
